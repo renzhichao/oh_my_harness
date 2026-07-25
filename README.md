@@ -46,7 +46,7 @@ oh_my_harness now ships as a **content pack that composes with GitHub [spec-kit]
 - **Differentiators preserved** — GAP baseline, cross-context review gate, `AUTO_TASK_CONFIG` contract, Bug Analysis Report, and infra support docs (Naming / Failure Patterns / Infra Dependencies) cover what spec-kit does not.
 - **Bilingual** — full EN + CN integration guides.
 
-See [`integrations/spec-kit/README.md`](integrations/spec-kit/README.md). Plan B (active `.specify/extensions/omh-infra/` validator) is in progress.
+See [`integrations/spec-kit/README.md`](integrations/spec-kit/README.md) (one-page overview: [`plan-a-overview.html`](integrations/spec-kit/plan-a-overview.html)). Plan B (active `.specify/extensions/omh-infra/` validator) is in progress.
 
 ### v1.3 (2026-06) — Skills System + Bilingual Parity
 

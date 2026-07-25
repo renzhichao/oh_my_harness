@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>oh_my_harness × spec-kit · 方案 A 一页介绍</title>
+<style>
+  :root{
+    --bg:#0b1220;
+    --panel:#111a2e;
+    --panel-2:#0f1828;
+    --line:#1f2d44;
+    --ink:#e6edf7;
+    --muted:#9bb0cf;
+    --brand:#4f8cff;
+    --brand-2:#22d3ee;
+    --accent:#f59e0b;
+    --crit:#ef4444;
+    --high:#f59e0b;
+    --med:#22c55e;
+    --omh:#4f8cff;
+    --spec:#a78bfa;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    background:linear-gradient(180deg,#070c17 0%,#0b1220 100%);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:48px 32px 64px}
+
+  /* hero */
+  .hero{
+    border:1px solid var(--line);
+    background:radial-gradient(1200px 400px at 10% -20%,rgba(79,140,255,.18),transparent 60%),
+               radial-gradient(800px 400px at 90% 0%,rgba(34,211,238,.12),transparent 55%),
+               var(--panel);
+    border-radius:18px;
+    padding:36px 36px 30px;
+    position:relative;
+    overflow:hidden;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--brand-2);font-weight:600;
+    border:1px solid rgba(34,211,238,.35);
+    padding:5px 10px;border-radius:999px;background:rgba(34,211,238,.06);
+  }
+  h1{
+    font-size:34px;line-height:1.2;margin:16px 0 10px;font-weight:700;
+    letter-spacing:-.01em;
+  }
+  h1 .x{color:var(--muted);font-weight:400;margin:0 6px}
+  h1 .omh{color:var(--omh)}
+  h1 .spec{color:var(--spec)}
+  .lead{font-size:16px;color:var(--muted);max-width:780px;margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .badge{
+    font-size:12px;padding:4px 10px;border-radius:6px;
+    background:var(--panel-2);border:1px solid var(--line);color:var(--muted);
+  }
+  .badge b{color:var(--ink);font-weight:600}
+
+  /* section */
+  section{margin-top:34px}
+  h2{
+    font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--brand-2);font-weight:600;margin:0 0 14px;
+    display:flex;align-items:center;gap:10px;
+  }
+  h2::before{content:"";width:22px;height:2px;background:var(--brand-2);border-radius:2px}
+  .card{
+    border:1px solid var(--line);background:var(--panel);
+    border-radius:14px;padding:22px 24px;
+  }
+  p{margin:0 0 10px}
+
+  /* layering */
+  .layers{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+  .layer{
+    display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:14px;
+    border:1px solid var(--line);border-radius:10px;padding:12px 16px;
+    background:var(--panel-2);
+  }
+  .layer .lv{
+    font-size:11px;font-weight:700;color:var(--bg);
+    background:var(--muted);border-radius:6px;text-align:center;padding:6px 0;
+  }
+  .layer.omh{border-color:rgba(79,140,255,.55);background:linear-gradient(90deg,rgba(79,140,255,.12),transparent)}
+  .layer.omh .lv{background:var(--omh);color:#fff}
+  .layer.spec{border-color:rgba(167,139,250,.45)}
+  .layer.spec .lv{background:var(--spec);color:#fff}
+  .layer .name{font-weight:600}
+  .layer .role{color:var(--muted);font-size:13px}
+  .layer .tag{font-size:12px;color:var(--muted)}
+
+  /* pipeline */
+  .pipe{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px;
+  }
+  .col{
+    border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel-2);
+  }
+  .col h3{
+    margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+    display:flex;align-items:center;gap:8px;font-weight:600;
+  }
+  .col.omh h3{color:var(--omh)}
+  .col.spec h3{color:var(--spec)}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .col.omh .dot{background:var(--omh)}
+  .col.spec .dot{background:var(--spec)}
+  .steps{display:flex;flex-direction:column;gap:7px}
+  .step{
+    display:flex;align-items:center;gap:10px;font-size:13.5px;
+    padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.02);
+    border:1px solid var(--line);
+  }
+  .step code{
+    font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;
+    color:var(--brand-2);
+  }
+  .step .arrow{color:var(--muted);font-size:12px;margin-left:auto}
+
+  .gate{
+    grid-column:1/-1;text-align:center;
+    border:1px dashed rgba(245,158,11,.5);background:rgba(245,158,11,.06);
+    color:var(--accent);border-radius:10px;padding:8px;font-size:12.5px;font-weight:600;
+    margin-top:-4px;
+  }
+
+  /* commands table */
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+  td code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;color:var(--brand-2)}
+  tr:hover td{background:rgba(79,140,255,.04)}
+  .pill{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600}
+  .pill.gate{background:rgba(245,158,11,.16);color:var(--accent);border:1px solid rgba(245,158,11,.35)}
+  .pill.stage{background:rgba(79,140,255,.14);color:var(--brand);border:1px solid rgba(79,140,255,.35)}
+  .pill.side{background:rgba(34,197,94,.14);color:var(--med);border:1px solid rgba(34,197,94,.35)}
+
+  /* mapping */
+  .map-eq{
+    display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;
+    padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);
+    margin:8px 0 14px;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:15px;
+  }
+  .map-eq .a{color:var(--spec)}
+  .map-eq .b{color:var(--omh)}
+  .map-eq .eq{color:var(--muted);font-size:18px}
+
+  /* diff grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .diff{
+    border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--panel-2);
+  }
+  .diff .ico{font-size:18px}
+  .diff .t{font-weight:600;margin:4px 0 4px;font-size:14px}
+  .diff .d{color:var(--muted);font-size:12.5px;line-height:1.5}
+
+  /* install */
+  .install{
+    border:1px solid var(--line);border-radius:10px;background:#07101f;
+    padding:14px 16px;font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:13.5px;color:#a7f3d0;display:flex;align-items:center;gap:10px;
+    overflow-x:auto;
+  }
+  .install .ps{color:var(--muted)}
+  .install .cmd{color:#5eead4}
+  .install .arg{color:#fbbf24}
+
+  /* planB */
+  .planb{
+    border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+    background:linear-gradient(90deg,rgba(167,139,250,.08),transparent);
+    display:flex;gap:14px;align-items:flex-start;
+  }
+  .planb .lab{
+    font-size:11px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--spec);
+    padding:4px 9px;border-radius:6px;white-space:nowrap;
+  }
+
+  footer{
+    margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  }
+
+  @media (max-width:780px){
+    .pipe{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .layer{grid-template-columns:48px 1fr}
+    .layer .tag{display:none}
+    h1{font-size:26px}
+    .wrap{padding:32px 18px}
+  }
+
+  @media print{
+    body{background:#fff;color:#111}
+    .hero,.card,.layer,.col,.diff,.install,.planb{border-color:#ccc;background:#fff}
+    .eyebrow,h2,.col.omh h3,.step code,.install .cmd{color:#1d4ed8}
+    .col.spec h3,.map-eq .a,.planb .lab{color:#6d28d9}
+    .map-eq .b,.badge b,.layer .name{color:#111}
+    .lead,.role,.tag,.step .arrow,.diff .d,footer,.meta .badge{color:#444}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="eyebrow">● 方案 A · Plan A</span>
+    <h1><span class="omh">oh_my_harness</span><span class="x">×</span><span class="spec">spec-kit</span><br>基础设施 Spec Coding 内容包</h1>
+    <p class="lead">在不修改 GitHub spec-kit 的前提下，为其叠加一层面向基础设施 / 平台工程（AWS、Terraform、ALB/Fargate）的严谨规范层。spec-kit 继续做工作流引擎，oh_my_harness 做领域内容——<b style="color:var(--ink)">组合而非替代</b>。</p>
+    <div class="meta">
+      <span class="badge">版本 <b>v1.4</b></span>
+      <span class="badge">7 个 slash 命令</span>
+      <span class="badge">9 个模板</span>
+      <span class="badge">中英双语</span>
+      <span class="badge">License · Proprietary 消费 MIT</span>
+    </div>
+  </header>
+
+  <!-- LAYERING -->
+  <section>
+    <h2>分层定位 · 为什么不冲突</h2>
+    <div class="card">
+      <p>四个框架不在同一抽象层，所以是<b style="color:var(--ink)">分层组合</b>关系。oh_my_harness 是 L1 内容层，被其它引擎层消费。</p>
+      <div class="layers">
+        <div class="layer"><div class="lv">L4</div><div><div class="name">GStack</div><div class="role">角色治理 · CEO / QA / SRO 虚拟团队</div></div><div class="tag">可叠加</div></div>
+        <div class="layer"><div class="lv">L3</div><div><div class="name">Superpowers</div><div class="role">执行纪律 · TDD / subagent / 系统化调试</div></div><div class="tag">可叠加</div></div>
+        <div class="layer spec"><div class="lv">L2</div><div><div class="name">spec-kit（团队标准）</div><div class="role">工作流引擎 · /speckit-spec → /speckit-plan → /speckit-tasks</div></div><div class="tag">不动</div></div>
+        <div class="layer omh"><div class="lv">L1</div><div><div class="name">oh_my_harness（本包）</div><div class="role">内容 / Schema · 9 模板 + 7 命令 + 评审门 + FR-ID 映射</div></div><div class="tag">★ 本包</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPELINE -->
+  <section>
+    <h2>流水线 · 双工具并存</h2>
+    <div class="pipe">
+      <div class="col spec">
+        <h3><span class="dot"></span>spec-kit（原生命令，保留）</h3>
+        <div class="steps">
+          <div class="step"><code>/speckit-spec</code><span class="arrow">→ spec.md</span></div>
+          <div class="step"><code>/speckit-plan</code><span class="arrow">→ plan.md</span></div>
+          <div class="step"><code>/speckit-tasks</code><span class="arrow">→ tasks.md</span></div>
+        </div>
+      </div>
+      <div class="col omh">
+        <h3><span class="dot"></span>oh_my_harness（本包注入）</h3>
+        <div class="steps">
+          <div class="step"><code>/omh-gap</code><span class="arrow">→ GAP_*.md</span></div>
+          <div class="step"><code>/omh-requirements</code><span class="arrow">→ REQ_*.md</span></div>
+          <div class="step"><code>/omh-fip</code><span class="arrow">→ FIP_*.md</span></div>
+          <div class="step"><code>/omh-task-list</code><span class="arrow">→ TASK_LIST_*.md</span></div>
+          <div class="step"><code>/omh-auto-task-config</code><span class="arrow">→ AUTO_TASK_CONFIG.yaml</span></div>
+          <div class="step"><code>/omh-bug</code><span class="arrow">→ BAR_*.md</span></div>
+        </div>
+      </div>
+      <div class="gate">⚠ /omh-review · 跨上下文评审门（技术 / 安全 / 运营 / 业务）—— REQ→FIP、FIP→Task 之间强制，spec-kit 无此层</div>
+    </div>
+  </section>
+
+  <!-- COMMANDS -->
+  <section>
+    <h2>命令清单 · 7 个 slash 命令</h2>
+    <div class="card" style="padding:8px">
+      <table>
+        <thead><tr><th>命令</th><th>阶段</th><th>模板</th><th>产出</th></tr></thead>
+        <tbody>
+          <tr><td><code>/omh-gap</code></td><td><span class="pill stage">阶段 1</span></td><td>01</td><td>GAP_*.md · 现状基线与差距</td></tr>
+          <tr><td><code>/omh-requirements</code></td><td><span class="pill stage">阶段 2</span></td><td>02</td><td>REQ_*.md · FR/NFR/infra/集成需求</td></tr>
+          <tr><td><code>/omh-review</code></td><td><span class="pill gate">评审门</span></td><td>—</td><td>REVIEW_*.md · 跨上下文评审报告</td></tr>
+          <tr><td><code>/omh-fip</code></td><td><span class="pill stage">阶段 3</span></td><td>03</td><td>FIP_*.md · 架构设计 + Mermaid + 风险</td></tr>
+          <tr><td><code>/omh-task-list</code></td><td><span class="pill stage">阶段 4</span></td><td>04</td><td>TASK_LIST_*.md · 粒度阈值强制</td></tr>
+          <tr><td><code>/omh-auto-task-config</code></td><td><span class="pill stage">阶段 5</span></td><td>07</td><td>AUTO_TASK_CONFIG.yaml · 执行契约</td></tr>
+          <tr><td><code>/omh-bug</code></td><td><span class="pill side">旁路</span></td><td>09</td><td>BAR_*.md · 系统化根因分析</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FR-ID MAPPING -->
+  <section>
+    <h2>核心桥梁 · FR-ID 双向映射</h2>
+    <div class="card">
+      <p>spec-kit 自动给 feature 编号（1,2,3…），oh_my_harness 用层级化 <code style="color:var(--omh)">FR-X.Y.Z</code>。<b style="color:var(--ink)">约定主编号 X 等于 spec-kit feature 编号</b>，两套 ID 空间因此双向可追溯——审计可辩护。</p>
+      <div class="map-eq">
+        <span class="a">spec-kit feature #3</span>
+        <span class="eq">⟷</span>
+        <span class="b">FR-3.Y.Z</span>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:8px">完整约定与 ALB + Fargate 落地示例见 <code>integrations/spec-kit/mapping/fr-id-mapping.md</code>。追溯链：<code>GAP-1880-3 → FR-3.1.1 → spec-kit feature #3 → FIP §3.1 → Task T-3.1</code>，任一环节孤立即评审不通过。</p>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATORS -->
+  <section>
+    <h2>差异化 · spec-kit 不覆盖的部分</h2>
+    <div class="grid">
+      <div class="diff"><div class="ico">📊</div><div class="t">GAP 基线分析</div><div class="d">spec-kit 直接从 spec 开始；OMH 先量化现状，再识别差距</div></div>
+      <div class="diff"><div class="ico">🛡</div><div class="t">跨上下文评审门</div><div class="d">技术 / 安全 / 运营 / 业务四维强制评审，金融审计可辩护</div></div>
+      <div class="diff"><div class="ico">⚙</div><div class="t">AUTO_TASK_CONFIG</div><div class="d">把任务清单转为可执行的 YAML 契约 + 校验门</div></div>
+      <div class="diff"><div class="ico">🐛</div><div class="t">Bug Analysis Report</div><div class="d">多层根因 + 概率排序 + A/B/C 方案对比 + 分阶段修复</div></div>
+      <div class="diff"><div class="ico">📛</div><div class="t">命名 / 故障 / 依赖</div><div class="d">05/06/08 三份 infra 横切规范，spec-kit 无对应物</div></div>
+      <div class="diff"><div class="ico">📏</div><div class="t">粒度阈值强制</div><div class="d">500 LOC / 4 人时 / HIGH 复杂度——超阈值必须拆分</div></div>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section>
+    <h2>一键安装</h2>
+    <div class="install">
+      <span class="ps">$</span>
+      <span class="cmd">./integrations/spec-kit/install.sh</span>
+      <span class="arg">&lt;目标项目&gt;</span>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px">落地：<code>.claude/commands/omh-*.md</code>（7 命令）+ <code>.specify/templates-omh/</code>（9 模板）。spec-kit 自带的 <code>speckit-*.md</code> 原封不动。</p>
+  </section>
+
+  <!-- PLAN B -->
+  <section>
+    <div class="planb">
+      <span class="lab">下一步 · 方案 B</span>
+      <div style="font-size:13.5px">
+        <b style="color:var(--ink)">主动式校验扩展</b>：<code>.specify/extensions/omh-infra/</code>——自动校验交叉引用无孤立项、从 spec.md 自动生成 FR-ID 映射、CI 强制粒度阈值与评审门状态、从 Task List 确定性生成 AUTO_TASK_CONFIG。方案 A 是内容层，方案 B 是强制层，组合使用。
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>oh_my_harness · Spec Coding Templates · v1.4 · 2026-07-25</span>
+    <span>github.com/renzhichao/oh_my_harness</span>
+  </footer>
+
+</div>
+</body>
+</html>
