@@ -2,7 +2,7 @@
 
 > A structured specification system for infrastructure and platform engineering projects.
 
-**Version**: 1.3 | **Last Updated**: 2026-06-02 | **Templates**: 9 documents, ~7,750 lines | **Skills**: 3 loadable skills
+**Version**: 1.4 | **Last Updated**: 2026-07-25 | **Templates**: 9 documents, ~7,750 lines | **Skills**: 3 loadable skills | **Integrations**: spec-kit (Plan A)
 
 ---
 
@@ -31,6 +31,28 @@ Spec Coding is a development practice where **structured specifications drive th
 - Systems with compliance or audit requirements
 - Projects where the cost of failure is high
 - Any project spanning more than one sprint
+
+---
+
+## What's New
+
+### v1.4 (2026-07-25) — spec-kit Integration Pack (Plan A)
+
+oh_my_harness now ships as a **content pack that composes with GitHub [spec-kit](https://github.com/github/spec-kit)**, the team's standard Spec-Driven Development engine. The pack adds an infrastructure / platform engineering layer on top of spec-kit without modifying it.
+
+- **7 slash commands** — `/omh-gap`, `/omh-requirements`, `/omh-review`, `/omh-fip`, `/omh-task-list`, `/omh-auto-task-config`, `/omh-bug` — coexisting with spec-kit's own `/speckit-spec`, `/speckit-plan`, `/speckit-tasks`.
+- **One-command installer** — `./integrations/spec-kit/install.sh <target>` lands commands into `.claude/commands/` and the 9 templates into `.specify/templates-omh/`.
+- **FR-ID mapping convention** — `FR-X.Y.Z ⟷ spec-kit feature #X`, so the two ID spaces stay bidirectionally traceable for audit.
+- **Differentiators preserved** — GAP baseline, cross-context review gate, `AUTO_TASK_CONFIG` contract, Bug Analysis Report, and infra support docs (Naming / Failure Patterns / Infra Dependencies) cover what spec-kit does not.
+- **Bilingual** — full EN + CN integration guides.
+
+See [`integrations/spec-kit/README.md`](integrations/spec-kit/README.md). Plan B (active `.specify/extensions/omh-infra/` validator) is in progress.
+
+### v1.3 (2026-06) — Skills System + Bilingual Parity
+
+- 3 loadable Claude Code skills (`spec:workflow`, `spec:review`, `spec:bug`).
+- Full Chinese translation (`cn/`).
+- Template 09 (Bug Analysis Report) added.
 
 ---
 
@@ -431,6 +453,12 @@ spec-coding-templates/
 │   ├── spec-workflow.md                           ← Full workflow skill
 │   ├── spec-review.md                             ← Cross-context review skill
 │   └── spec-bug.md                                ← Bug analysis skill
+├── integrations/                                  ← External framework integration packs
+│   └── spec-kit/                                  ← GitHub spec-kit content pack (Plan A)
+│       ├── README.md                              ← Integration guide + FR-ID mapping
+│       ├── install.sh                             ← One-command installer
+│       ├── commands/omh-*.md                      ← 7 slash commands (/omh-gap … /omh-bug)
+│       └── mapping/fr-id-mapping.md               ← FR-X.Y.Z ⟷ spec-kit feature mapping
 ├── cn/                                            ← Chinese translation
 │   ├── README.md
 │   ├── templates/                                 ← Chinese templates
@@ -634,6 +662,15 @@ Deployment: deployment-plan + rollback-plan
 - **Other frameworks**: Tool-first, solving specific technical problems
 - **oh_my_harness**: Methodology-first, solving engineering system challenges
 
+### Integration with spec-kit / Superpowers / GStack
+
+oh_my_harness occupies a different layer (L1 content/schema) from these frameworks (L2 workflow / L3 discipline / L4 governance), so integration is **composition, not competition**. A concrete content pack ships in [`integrations/spec-kit/`](integrations/spec-kit/README.md):
+
+- **Plan A (available)**: 7 slash commands (`/omh-gap`, `/omh-requirements`, `/omh-review`, `/omh-fip`, `/omh-task-list`, `/omh-auto-task-config`, `/omh-bug`) + the 9 templates installed alongside spec-kit's own `/speckit-*` commands, with an `FR-X.Y.Z ⟷ spec-kit feature #` mapping convention for bidirectional traceability.
+- **Plan B (in progress)**: an active `.specify/extensions/omh-infra/` validator that auto-checks cross-references, enforces granularity thresholds, and emits `AUTO_TASK_CONFIG` YAML.
+
+Install into any spec-kit project: `./integrations/spec-kit/install.sh <target>`.
+
 ---
 
 *Sources:*
@@ -729,8 +766,8 @@ Deployment: deployment-plan + rollback-plan
 
 | Field | Value |
 |-------|-------|
-| **Version** | 1.3 |
-| **Last Updated** | 2026-06-18 |
+| **Version** | 1.4 |
+| **Last Updated** | 2026-07-25 |
 | **Maintainer** | Platform Engineering Team |
 | **License** | Internal Use |
 

@@ -2,7 +2,7 @@
 
 > 面向基础设施与平台工程项目的结构化规范体系。
 
-**版本**: 1.3 | **最后更新**: 2026-06-02 | **模板数量**: 9 份文档，约 7,750 行
+**版本**: 1.4 | **最后更新**: 2026-07-25 | **模板数量**: 9 份文档，约 7,750 行 | **集成**: spec-kit（方案 A）
 
 ---
 
@@ -31,6 +31,28 @@ Spec Coding（规范编码）是一种**以结构化规范驱动编码过程**�
 - 有合规或审计要求的系统
 - 失败成本较高的项目
 - 跨多个迭代周期（Sprint）的项目
+
+---
+
+## 更新日志
+
+### v1.4（2026-07-25）— spec-kit 集成包（方案 A）
+
+oh_my_harness 现以**与 GitHub [spec-kit](https://github.com/github/spec-kit) 组合的内容包**形态发布——spec-kit 是团队的 Spec-Driven Development 标准引擎，本包在其之上叠加基础设施 / 平台工程层，不修改 spec-kit 本身。
+
+- **7 个 slash 命令**——`/omh-gap`、`/omh-requirements`、`/omh-review`、`/omh-fip`、`/omh-task-list`、`/omh-auto-task-config`、`/omh-bug`——与 spec-kit 自带的 `/speckit-spec`、`/speckit-plan`、`/speckit-tasks` 并存。
+- **一键安装**——`./integrations/spec-kit/install.sh <目标项目>`，命令落到 `.claude/commands/`，9 个模板落到 `.specify/templates-omh/`。
+- **FR-ID 映射约定**——`FR-X.Y.Z ⟷ spec-kit feature #X`，两套 ID 空间双向可追溯，便于审计。
+- **保留差异化**——GAP 基线、跨上下文评审门、`AUTO_TASK_CONFIG` 契约、缺陷分析报告、infra 辅助文档（命名 / 故障模式 / 基础设施依赖）补齐 spec-kit 不覆盖的部分。
+- **中英双语**——集成指南同步提供。
+
+详见 [`integrations/spec-kit/README.md`](../integrations/spec-kit/README.md)（[中文版](integrations/spec-kit/README.md)）。方案 B（主动式 `.specify/extensions/omh-infra/` 校验器）进行中。
+
+### v1.3（2026-06）— Skills 系统 + 中英对等
+
+- 3 个可加载的 Claude Code 技能（`spec:workflow`、`spec:review`、`spec:bug`）。
+- 完整中文翻译（`cn/`）。
+- 新增模板 09（缺陷分析报告）。
 
 ---
 
@@ -355,6 +377,11 @@ spec-coding-templates/
 │   ├── 06_Failure_Patterns_Template.md            ← 辅助：故障
 │   ├── 07_Auto_Task_Config_Template.md            ← 辅助：自动化
 │   └── 08_Infra_DevOps_Dependency_Rules_Template.md ← 辅助：依赖
+├── integrations/                                  ← 外部框架集成包
+│   └── spec-kit/                                  ← GitHub spec-kit 内容包（方案 A）
+│       ├── README.md                              ← 集成指南 + FR-ID 映射
+│       ├── install.sh                             ← 一键安装脚本
+│       └── commands/omh-*.md                      ← 7 个 slash 命令
 └── examples/                                      ← 英文版示例
     ├── README.md                                  ← 示例说明
     ├── filled-gap-analysis.md                     ← 已填写的 GAP 分析
@@ -554,6 +581,15 @@ ln -s $(pwd)/skills/spec-*.md ~/.claude/skills/
 - **其他框架**：工具优先，解决特定技术问题
 - **oh_my_harness**：方法论优先，解决工程体系挑战
 
+### 与 spec-kit / Superpowers / GStack 的集成
+
+oh_my_harness 与这些框架处于不同层级（L1 内容/Schema vs L2 工作流 / L3 执行纪律 / L4 治理），所以集成是**组合而非竞争**。已在 [`integrations/spec-kit/`](../integrations/spec-kit/README.md)（[中文版](integrations/spec-kit/README.md)）提供具体的内容包：
+
+- **方案 A（已交付）**：7 个 slash 命令（`/omh-gap`、`/omh-requirements`、`/omh-review`、`/omh-fip`、`/omh-task-list`、`/omh-auto-task-config`、`/omh-bug`）+ 9 个模板，与 spec-kit 自带的 `/speckit-*` 命令并存，并约定 `FR-X.Y.Z ⟷ spec-kit feature #` 的双向追溯映射。
+- **方案 B（进行中）**：主动式 `.specify/extensions/omh-infra/` 校验器，自动检查交叉引用、强制粒度阈值、生成 `AUTO_TASK_CONFIG` YAML。
+
+一键安装到任意 spec-kit 项目：`./integrations/spec-kit/install.sh <目标项目>`。
+
 ---
 
 *参考资料：*
@@ -645,8 +681,8 @@ ln -s $(pwd)/skills/spec-*.md ~/.claude/skills/
 
 | 字段 | 值 |
 |------|------|
-| **版本** | 1.3 |
-| **最后更新** | 2026-06-18 |
+| **版本** | 1.4 |
+| **最后更新** | 2026-07-25 |
 | **维护者** | 平台工程团队 |
 | **许可** | 内部使用 |
 
