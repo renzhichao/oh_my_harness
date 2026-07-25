@@ -118,6 +118,8 @@ Full convention + worked ALB/Fargate example: [`mapping/fr-id-mapping.md`](mappi
 
 Items marked **OMH adds** are the differentiators — the reason to layer this pack on top of spec-kit rather than use spec-kit alone for infra work.
 
+> **One-page overview**: [`plan-a-overview.html`](plan-a-overview.html) — open in a browser or print to PDF as a handout.
+
 ---
 
 ## 7. Coexistence rules
